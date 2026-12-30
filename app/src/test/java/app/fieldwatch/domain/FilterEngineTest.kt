@@ -15,7 +15,7 @@ class FilterEngineTest {
     fun stockPresetsMatchShortSetWithWatchedOnly() {
         val presets = engine.defaultPresets()
         assertEquals(
-            listOf("all", "wifi", "ble", "strong", "with-you", "watched"),
+            listOf("all", "wifi", "ble", "strong", "with-you", "watched", "cameras-only", "trackers-only", "drones-only"),
             presets.map { it.id },
         )
         val watched = presets.single { it.id == "watched" }
