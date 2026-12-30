@@ -269,7 +269,7 @@ class BlePcapTest {
         val omit = RadioBookmarks.exportOmitKeys(true, bookmarks)
         val fleets = DefaultCatalog.fleets().size
         BlePcap.write(listOf(ad(at = T)), privacyOn = true)
-        assertEquals(170, ConfigStore.CATALOG_VERSION)
+        assertEquals(171, ConfigStore.CATALOG_VERSION)
         assertEquals(fleets, DefaultCatalog.fleets().size)
         assertEquals(omit, RadioBookmarks.exportOmitKeys(true, bookmarks))
         assertEquals(setOf("BLE:$MAC"), omit)
