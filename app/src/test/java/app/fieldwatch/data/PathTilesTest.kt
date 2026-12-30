@@ -5,6 +5,7 @@ import app.fieldwatch.domain.MapBasemap
 import app.fieldwatch.domain.MapOverlay
 import app.fieldwatch.domain.withOverlayBasemaps
 import app.fieldwatch.domain.withRetiredImageryTopo
+import app.fieldwatch.domain.withSatelliteMap
 import org.junit.Assert.assertEquals
 import java.io.File
 import org.junit.Assert.assertFalse
@@ -292,6 +293,29 @@ class PathTilesTest {
         assertEquals(MapBasemap.USGS_IMAGERY, moved.mapBasemap)
         assertEquals(setOf(MapOverlay.USGS_HYDRO), moved.mapOverlays)
         val kept = AppSettings(mapBasemap = MapBasemap.USGS_TOPO).withRetiredImageryTopo()
+        assertEquals(MapBasemap.USGS_TOPO, kept.mapBasemap)
+    }
+
+    @Test
+    fun satelliteMapNeedsNoKeyAndWorksOutsideTheUs() {
+        val satellite = MapBasemap.ESRI_WORLD_IMAGERY
+        assertFalse(satellite.needsKey)
+        assertFalse(satellite.usOnly)
+        assertTrue(satellite.inPicker)
+        assertEquals(19, satellite.maxZoom)
+        assertEquals("map.esri.world.imagery", satellite.labelKey)
+        assertEquals("esri-world-imagery", satellite.cacheName)
+        assertEquals(
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/28862/16453",
+            satellite.tileUrl(16, 16453, 28862),
+        )
+        assertTrue(MapBasemap.ESRI_SATELLITE.needsKey)
+        assertEquals(MapBasemap.ESRI_WORLD_IMAGERY, AppSettings().mapBasemap)
+        assertEquals(
+            MapBasemap.ESRI_WORLD_IMAGERY,
+            AppSettings(mapBasemap = MapBasemap.OSM).withSatelliteMap().mapBasemap,
+        )
+        val kept = AppSettings(mapBasemap = MapBasemap.USGS_TOPO).withSatelliteMap()
         assertEquals(MapBasemap.USGS_TOPO, kept.mapBasemap)
     }
 

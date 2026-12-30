@@ -65,7 +65,6 @@ class FilterEngine {
             if (filter.hideNearOwner && OwnerClaim.NEAR in claims) return false
             if (filter.hideAwayOwner && OwnerClaim.AWAY in claims) return false
         }
-        if (filter.hideAppleFindMy && FindMyType.hidesAppleDevice(device)) return false
         if (filter.seenAtPlaces && device.key !in placeKeys) return false
         if (!filter.movingWithYou) return true
         return CoTravel.withYou(device, travel, now)
@@ -86,6 +85,30 @@ class FilterEngine {
                 "watched",
                 "Watched only",
                 FilterState(watchedOnly = true),
+            ),
+            FilterPreset(
+                "cameras-only",
+                "Cameras only",
+                FilterState(
+                    useClassFilter = true,
+                    classes = setOf(SignatureClass.SURVEILLANCE, SignatureClass.CAMERA),
+                ),
+            ),
+            FilterPreset(
+                "trackers-only",
+                "Trackers only",
+                FilterState(
+                    useClassFilter = true,
+                    classes = setOf(SignatureClass.FINDER),
+                ),
+            ),
+            FilterPreset(
+                "drones-only",
+                "Drones only",
+                FilterState(
+                    useClassFilter = true,
+                    classes = setOf(SignatureClass.DRONE),
+                ),
             ),
         )
     }
