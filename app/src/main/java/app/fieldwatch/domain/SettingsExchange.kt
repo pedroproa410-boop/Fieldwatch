@@ -104,7 +104,10 @@ object SettingsExchange {
      * Replace Settings, the current filter, presets, and watchlist.
      * Keep the catalog, logs, GPS, already-seen keys, the local disclaimer click-through,
      * whether this phone already showed the Live tour, the tour offer for this version,
+     * the Let other apps control Fieldwatch switch, Hear advertisements only,
      * and this phone's TAK install tag.
+     * Also keep Send alerts to an app, the app package, the token, the radio address,
+     * and this phone's position. A pack cannot start the feed, aim it, or turn those on.
      */
     fun apply(local: PersistedConfig, pack: SettingsPack): Pair<PersistedConfig, SettingsImportResult> {
         val next = local.copy(
@@ -114,6 +117,13 @@ object SettingsExchange {
                     disclaimerRev = local.settings.disclaimerRev,
                     liveTourDone = local.settings.liveTourDone,
                     liveTourRev = local.settings.liveTourRev,
+                    automationAllowed = local.settings.automationAllowed,
+                    bleHearAdvertisement = local.settings.bleHearAdvertisement,
+                    alertFeed = local.settings.alertFeed,
+                    alertFeedPackage = local.settings.alertFeedPackage,
+                    alertFeedToken = local.settings.alertFeedToken,
+                    alertFeedAddress = local.settings.alertFeedAddress,
+                    alertFeedPosition = local.settings.alertFeedPosition,
                     darkTheme = true,
                     scanControlsExpanded = false,
                     takCallsign = TakInstall.storedCallsign(pack.settings.takCallsign),

@@ -28,8 +28,8 @@ android {
         applicationId = "app.fieldwatch"
         minSdk = 29
         targetSdk = 35
-        versionCode = 61
-        versionName = "1.2.6"
+        versionCode = 63
+        versionName = "1.2.8"
         vectorDrawables.useSupportLibrary = true
     }
 
