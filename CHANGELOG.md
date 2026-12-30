@@ -581,3 +581,5 @@ Fieldwatch continues the Spectre 1.2.14 field build under a new name, applicatio
 - Operator-visible name is Fieldwatch (launcher, notification, Debrief, TAK, first-run).
 - Signature export uses `fieldwatch-signatures`. Spectre packs (`spectre-signatures`) still import.
 - Includes Spectre 1.2.14: Android 12–14 no longer crash on the first BLE advertisement; Android 15 still shows Public / Random from the stack. Sideload APK is not a debug build. BLE scan starts about half a second after Wi-Fi at launch.
+
+<!-- compilacion mapa satelite 2026-12-29 -->
