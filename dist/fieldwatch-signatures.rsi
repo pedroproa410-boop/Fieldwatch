@@ -3,9 +3,43 @@
     "formatVersion": 1,
     "exportedAt": "",
     "appVersion": "stock",
-    "catalogVersion": 170,
+    "catalogVersion": 171,
     "publisher": "fieldwatch",
     "fleets": [
+        {
+            "id": "fleet-v380",
+            "name": "V380",
+            "enabled": true,
+            "matchAny": true,
+            "colorIndex": 6,
+            "rules": [
+                {
+                    "kind": "NAME_GLOB",
+                    "text": "MV????????",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                },
+                {
+                    "kind": "NAME_GLOB",
+                    "text": "HSC*",
+                    "companyId": 0,
+                    "dataPrefixHex": "",
+                    "radio": "WIFI",
+                    "enabled": true
+                }
+            ],
+            "minPeers": 0,
+            "peerWindowSec": 60,
+            "clusterByOui": false,
+            "sequentialMac": false,
+            "notes": "V380 setup hotspot. MV plus 8 digits, no password. Some models use HSC. Pattern match, not that camera.",
+            "attentionNote": "V380 camera setup hotspot. Could be a camera being set up nearby.",
+            "builtIn": true,
+            "kind": "CAMERA",
+            "publisher": "fieldwatch"
+        },
         {
             "id": "fleet-70mai",
             "name": "70mai",

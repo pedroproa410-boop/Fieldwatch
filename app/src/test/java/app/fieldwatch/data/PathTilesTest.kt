@@ -303,7 +303,7 @@ class PathTilesTest {
         assertFalse(satellite.usOnly)
         assertTrue(satellite.inPicker)
         assertEquals(19, satellite.maxZoom)
-        assertEquals("map.esri.world.imagery", satellite.labelKey)
+        assertEquals("map.esri.satellite", satellite.labelKey)
         assertEquals("esri-world-imagery", satellite.cacheName)
         assertEquals(
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/28862/16453",

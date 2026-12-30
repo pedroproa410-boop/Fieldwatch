@@ -411,7 +411,6 @@ internal object LanguageAddedIn {
         put("map.close.north", "1.1.31")
         put("map.esri.outdoor", "1.1.31")
         put("map.esri.satellite", "1.1.31")
-        put("map.esri.world.imagery", "1.2.8")
         put("map.esri.streets", "1.1.31")
         put("map.faa.not.for.navigation", "1.1.32")
         put("map.faa.vfr", "1.1.32")

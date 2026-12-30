@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "language": "Español",
   "languageTag": "es",
-  "writtenFor": "1.2.8",
+  "writtenFor": "1.2.7",
   "strings": {
     "tab.live": "En vivo",
     "tab.pause": "Pausa",
@@ -1816,7 +1816,6 @@
     "map.offline.again": "Cargue el archivo de mapa otra vez.",
     "map.offline.progress": "Copiando el archivo de mapa.",
     "map.esri.satellite": "Esri Satélite",
-    "map.esri.world.imagery": "Satélite Esri (sin clave)",
     "map.esri.streets": "Esri Calles",
     "map.esri.outdoor": "Esri Exterior",
     "map.maptiler.satellite": "MapTiler Satélite",

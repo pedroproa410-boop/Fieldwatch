@@ -404,7 +404,6 @@ private fun buildLines(): List<EnglishLine> = listOf(
     en("map.offline.again", "Load the map file again.", LanguageSlot.BODY),
     en("map.offline.progress", "Copying the map file.", LanguageSlot.BODY),
     en("map.esri.satellite", "Esri Satellite", LanguageSlot.CONTROL),
-    en("map.esri.world.imagery", "Esri Satellite (no key)", LanguageSlot.CONTROL),
     en("map.esri.streets", "Esri Streets", LanguageSlot.CONTROL),
     en("map.esri.outdoor", "Esri Outdoor", LanguageSlot.CONTROL),
     en("map.maptiler.satellite", "MapTiler Satellite", LanguageSlot.CONTROL),

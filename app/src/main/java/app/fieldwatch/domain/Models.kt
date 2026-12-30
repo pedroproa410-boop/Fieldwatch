@@ -1068,7 +1068,7 @@ enum class MapBasemap {
             // Free Esri World Imagery. Unlike ESRI_SATELLITE above, this one
             // needs no key and works in Mexico. Esri serves z/y/x here.
             ESRI_WORLD_IMAGERY -> Spec(
-                labelKey = "map.esri.world.imagery",
+                labelKey = "map.esri.satellite",
                 cacheName = "esri-world-imagery",
                 maxZoom = 19,
                 service = null,
